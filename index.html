@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>PRIMER_SHOP</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">PRIMER<span>_SHOP</span></div>
+    <div class="header-label">DIGITAL STORE</div>
+</header>
+
+<main>
+
+    <section class="page active" id="home-page">
+        <div class="hero">
+            <div class="hero-label">WELCOME TO PRIMER_SHOP</div>
+            <h1>ТВОЙ МИР<br>ЦИФРОВЫХ<br><span>ВОЗМОЖНОСТЕЙ.</span></h1>
+            <p>Премиальные цифровые товары в одном месте.</p>
+            <button class="main-button" onclick="navigate('catalog')">
+                СМОТРЕТЬ ТОВАРЫ <span>→</span>
+            </button>
+            <div class="hero-number">01 / PREMIUM DIGITAL STORE</div>
+        </div>
+
+        <div class="home-info">
+            <div>
+                <span>01</span>
+                <p>Удобный каталог</p>
+            </div>
+            <div>
+                <span>02</span>
+                <p>Цифровые товары</p>
+            </div>
+            <div>
+                <span>03</span>
+                <p>Быстрый заказ</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="page" id="catalog-page">
+        <div class="page-heading">
+            <div class="small-label">PRIMER COLLECTION</div>
+            <h1>ВСЕ ТОВАРЫ<span>.</span></h1>
+            <p>Выбери то, что тебе нужно.</p>
+        </div>
+
+        <div class="products" id="products"></div>
+
+        <div class="empty-state" id="empty-catalog">
+            Пока нет товаров.
+        </div>
+    </section>
+
+    <section class="page" id="cart-page">
+        <div class="page-heading">
+            <div class="small-label">YOUR SHOPPING</div>
+            <h1>КОРЗИНА<span>.</span></h1>
+            <p>Твои выбранные товары.</p>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Количество товаров</span>
+                <strong id="cart-count">0</strong>
+            </div>
+
+            <div class="summary-row total-row">
+                <span>ИТОГО</span>
+                <strong id="cart-total">0 ₽</strong>
+            </div>
+
+            <button class="main-button full-button" onclick="checkout()">
+                ОФОРМИТЬ ЗАКАЗ →
+            </button>
+        </div>
+    </section>
+
+    <section class="page" id="profile-page">
+        <div class="page-heading">
+            <div class="small-label">PERSONAL ACCOUNT</div>
+            <h1>ПРОФИЛЬ<span>.</span></h1>
+            <p id="profile-name">Покупатель</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-avatar">P</div>
+            <h2>PRIMER USER</h2>
+            <p>Участник PRIMER_SHOP</p>
+        </div>
+
+        <button class="admin-entry" onclick="adminLogin()">
+            <span>⚙</span> АДМИН-ПАНЕЛЬ <span>→</span>
+        </button>
+
+        <div id="admin-panel"></div>
+    </section>
+
+</main>
+
+<nav class="bottom-nav">
+    <button class="nav-button active" onclick="navigate('home')" id="nav-home">
+        <span class="nav-icon">⌂</span>
+        <small>Главная</small>
+    </button>
+
+    <button class="nav-button" onclick="navigate('catalog')" id="nav-catalog">
+        <span class="nav-icon">▦</span>
+        <small>Все товары</small>
+    </button>
+
+    <button class="nav-button" onclick="navigate('cart')" id="nav-cart">
+        <span class="nav-icon">▢</span>
+        <small>Корзина</small>
+        <span class="cart-badge" id="nav-cart-count">0</span>
+    </button>
+
+    <button class="nav-button" onclick="navigate('profile')" id="nav-profile">
+        <span class="nav-icon">♙</span>
+        <small>Профиль</small>
+    </button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
